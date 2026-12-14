@@ -49,7 +49,7 @@
   function ok(n) { n = n || 1; pts += n * 10; okIn++; window.KT && KT.ok(n); bar(); climb(); }
 
   /* ---------- סֻלַּם הַחָכְמָה (15.11.2026, כְּמוֹ סֻלַּם הַר סִינַי שֶׁבְּחִידוֹנֵי הַהֲלָכָה): בַּצַּד, עוֹלֶה עִם כָּל תְּשׁוּבָה נְכוֹנָה עַד הַכֶּתֶר ---------- */
-  function sizeOf(S) { if (S.m === "order" || S.m === "vanish" || S.m === "dilemma") return 1; var a = S.m === "whoami" ? S.items : (S.items || S.pairs || S.slots); return Math.max(1, (a && a.length) || 1); }
+  function sizeOf(S) { if (S.m === "order" || S.m === "vanish" || S.m === "dilemma") return 1; var a = S.m === "whoami" ? S.items : (S.items || S.pairs || S.slots); return Math.max(1, ((a && a.length) || 1) * (S.m === "twostep" ? 2 : 1)); }   // twostep: שְׁתֵּי שְׁאֵלוֹת לְכָל פְּרִיט (14.12.2026 – הַסֻּלָּם הִגִּיעַ לְ-100% בְּאֶמְצַע הַשָּׁלָב)
   function climb(top) {
     var c = $("#climb");
     if (!c) {
